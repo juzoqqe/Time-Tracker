@@ -2,51 +2,59 @@
 
 ## Time Tracker
 
-A full-stack web application for tracking working time across projects and tasks.
-Built as a test assignment for an AI Web Developer position.
+Production-ready full-stack web application for tracking working time across projects and tasks.
+
+Built as a technical assessment for an AI Web Developer role with focus on clean architecture, maintainable codebase, database integration, and deployment readiness.
 
 ## Live Demo
 
 https://time-tracker-w9yx.vercel.app/
 
-## Repository
+## Source Code
 
 https://github.com/juzoqqe/Time-Tracker
 
 ---
 
-## Features
+## Overview
 
-### Core Time Tracking
+Time Tracker helps users organize daily work sessions, assign time to projects, manage tasks, and generate reports.
 
-* Start / Stop timer
+The application is designed with scalability in mind and uses a modern React / Next.js stack with PostgreSQL persistence.
+
+---
+
+## Core Features
+
+### Time Tracking
+
+* Start / Stop timer for active work session
 * Always visible active timer
-* Task name input with autocomplete from previous tasks
-* Project / client selection from dropdown
+* Task name input with autocomplete from previous entries
+* Project / client selection
+* Automatic duration calculation
 
-### Task Management
+### Daily Entries Management
 
-* Today's time entries list
-* Edit task name and assigned project
-* Manually adjust tracked time
-* Delete entries
-* Group entries by project with total tracked time
+* View today's tracked sessions
+* Edit task names
+* Reassign entries to another project
+* Manual time correction
+* Delete records
+* Group records by project with total tracked time
 
 ### Project Management
 
-* Separate projects page
+* Dedicated projects page
 * Create new projects
-* Edit existing projects
-* Assign custom color to each project
+* Update existing projects
+* Custom project colors for visual identification
 
 ### Reports
 
-* View reports by:
-
-  * Day
-  * Week
-  * Month
-* CSV export
+* Filter by day / week / month
+* Aggregated tracked time insights
+* CSV export support
 
 ---
 
@@ -61,13 +69,13 @@ https://github.com/juzoqqe/Time-Tracker
 
 ### Backend
 
-* Next.js Server Components / API routes
+* Next.js server-side features / routes
 
-### Database
+### Data Layer
 
-* PostgreSQL
 * Prisma ORM
-* Supabase (hosted database)
+* PostgreSQL
+* Supabase
 
 ### Deployment
 
@@ -77,14 +85,21 @@ https://github.com/juzoqqe/Time-Tracker
 
 ## Architecture
 
-The project follows a clean and maintainable structure:
+The project follows separation of concerns and modular structure.
 
-* UI components (presentation layer)
-* Business logic / hooks / services
-* API interaction layer
-* ORM / database layer
+### Presentation Layer
 
-Main entities:
+Reusable UI components and pages.
+
+### Logic Layer
+
+State handling, timer behavior, user interactions.
+
+### Data Layer
+
+Prisma models and database access.
+
+### Main Domain Entities
 
 * Project
 * TimeEntry
@@ -92,37 +107,39 @@ Main entities:
 
 ---
 
-## Local Setup
+## Local Development
 
 ### 1. Clone repository
 
-```bash
+```bash id="m0q3tn"
 git clone https://github.com/juzoqqe/Time-Tracker.git
 cd Time-Tracker
 ```
 
 ### 2. Install dependencies
 
-```bash
+```bash id="e4r8wa"
 npm install
 ```
 
-### 3. Create environment file
+### 3. Configure environment variables
 
-```env
-DATABASE_URL=your_postgresql_url
-DIRECT_URL=your_direct_postgresql_url
+Create `.env` file:
+
+```env id="n6v2pk"
+DATABASE_URL=your_postgresql_connection_url
+DIRECT_URL=your_direct_connection_url
 ```
 
-### 4. Push database schema
+### 4. Sync database schema
 
-```bash
+```bash id="r7m5ly"
 npx prisma db push
 ```
 
-### 5. Start development server
+### 5. Run development server
 
-```bash
+```bash id="z2p9ke"
 npm run dev
 ```
 
@@ -130,14 +147,18 @@ npm run dev
 
 ## Production Notes
 
-The application uses Supabase PostgreSQL in production and is deployed on Vercel.
+The production version is deployed on Vercel and connected to Supabase PostgreSQL.
 
 ---
 
-## AI-assisted Development
+## Key Focus Areas
 
-This project was created using AI development tools as requested in the assignment.
-AI was used for scaffolding, debugging, architecture suggestions, deployment troubleshooting, and documentation.
+* Clean project structure
+* Practical business logic
+* Database reliability
+* Production deployment
+* Maintainable codebase
+* Fast modern UI
 
 ---
 
